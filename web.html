@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Boyfriend's Day ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#ffd6e0;
+    --cream:#fff6ed;
+    --maroon:#6b0f1a;
+    --accent:#f7c8d9;
+    --muted:#7b5a5a;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background: linear-gradient(180deg,var(--cream) 0%, #fff 50%);
+    color:#422;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* Header / Nav */
+  header{
+    position:sticky;
+    top:0;
+    z-index:60;
+    backdrop-filter: blur(6px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4));
+    border-bottom: 1px solid rgba(107,15,26,0.06);
+  }
+  .nav-wrap{
+    max-width:1000px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 20px;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .heart{
+    width:46px; height:46px;
+    background:linear-gradient(135deg,var(--pink),var(--accent));
+    border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow: 0 6px 18px rgba(107,15,26,0.08);
+  }
+  .heart svg{filter: drop-shadow(0 3px 6px rgba(107,15,26,0.12))}
+  .brand{
+    line-height:1;
+  }
+  .brand h1{font-family:'Great Vibes'; margin:0; color:var(--maroon); font-size:20px}
+  .brand p{margin:0; font-size:12px; color:var(--muted)}
+  nav a{
+    margin-left:14px;
+    text-decoration:none;
+    color:var(--maroon);
+    font-weight:600;
+    padding:8px 10px;
+    border-radius:10px;
+  }
+  nav a:hover{background:rgba(107,15,26,0.06)}
+
+  /* Hero */
+  .hero{
+    max-width:1000px;
+    margin:28px auto;
+    padding:28px 20px;
+    display:grid;
+    grid-template-columns: 1fr 360px;
+    gap:24px;
+    align-items:center;
+  }
+  .hero-card{
+    background:linear-gradient(180deg, rgba(255,214,224,0.6), rgba(255,246,237,0.6));
+    border-radius:18px;
+    padding:26px;
+    box-shadow: 0 12px 30px rgba(107,15,26,0.06);
+  }
+  .hero-card h2{margin:0 0 6px 0; color:var(--maroon); font-size:28px}
+  .subtitle{color:#6b3b3b; margin-bottom:10px}
+  .cta{
+    display:inline-block;
+    margin-top:12px;
+    background:var(--maroon);
+    color:#fff;
+    padding:10px 14px;
+    border-radius:14px;
+    text-decoration:none;
+    font-weight:600;
+  }
+
+  /* Sidebar small card */
+  .mini-card{
+    background: #fff;
+    border-radius:16px;
+    padding:18px;
+    box-shadow: 0 8px 20px rgba(107,15,26,0.04);
+  }
+  .mini-card p{margin:0; color:var(--muted)}
+
+  /* Sections */
+  section{max-width:1000px; margin:18px auto; padding:18px 20px}
+  h3{color:var(--maroon); margin-top:0}
+  .small{color:#6b3b3b; font-size:14px}
+
+  /* Songs grid */
+  .songs-grid{display:grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap:16px}
+  .song{
+    background: linear-gradient(180deg, #fff, rgba(255,244,241,0.8));
+    border-radius:14px;
+    padding:12px;
+    box-shadow: 0 6px 18px rgba(107,15,26,0.04);
+  }
+  .song h4{margin:6px 0 4px 0; color:var(--maroon)}
+  .song p{margin:0 0 12px 0; font-size:13px; color:var(--muted)}
+
+  .song-controls{
+    display:flex; gap:8px; align-items:center;
+    margin-bottom:8px;
+  }
+  .btn{
+    border:none; cursor:pointer; padding:8px 10px; border-radius:10px; font-weight:600;
+  }
+  .btn-play{background:var(--pink); color:var(--maroon)}
+  .btn-stop{background:#fff; border:1px solid rgba(107,15,26,0.08); color:var(--maroon)}
+
+ /* Carousel */
+.carousel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    background: linear-gradient(180deg, var(--accent), #fff);
+    padding: 12px;
+    max-width: 350px; /* smaller width for square images */
+    margin: auto;
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+.slide {
+    min-width: 100%;
+    padding: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.slide img {
+    width: 100%;        /* fill width of slide */
+    height: auto;        /* maintain aspect ratio */
+    max-height: 350px;   /* constrain to reasonable size */
+    object-fit: contain;  /* show entire image */
+    border-radius: 10px;
+    box-shadow: 0 8px 22px rgba(107, 15, 26, 0.08);
+}
+
+.carousel-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(107, 15, 26, 0.12);
+    cursor: pointer;
+}
+
+.dot.active {
+    background: var(--maroon);
+}
+
+  /* Memories */
+  .memories{display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:14px}
+  .memory{
+    background:#fff;
+    border-radius:12px;
+    padding:12px;
+    box-shadow: 0 8px 20px rgba(107,15,26,0.04);
+  }
+  .memory time{font-size:12px; color:var(--muted)}
+  .memory p{margin:8px 0 0 0}
+
+  /* Footer note */
+  .note{
+    text-align:center;
+    padding:26px;
+    border-radius:12px;
+    background: linear-gradient(90deg, rgba(255,214,224,0.6), rgba(255,246,237,0.6));
+    box-shadow: 0 12px 30px rgba(107,15,26,0.04);
+    margin-bottom:40px;
+  }
+  .small-muted{font-size:13px; color:var(--muted)}
+
+  /* responsive tweaks */
+  @media (max-width:900px){
+    .hero{grid-template-columns: 1fr}
+    nav a{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo">
+      <div class="heart" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.9-9.5-8.2C-0.5 7.7 3 4 7 5.9 9 7 10 9.5 12 9.5s3-2.5 5-3.6c4-1.9 7.5 1.8 4.5 7.9C19.5 16.1 12 21 12 21z" fill="#6b0f1a" opacity="0.12"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.9-9.5-8.2C-0.5 7.7 3 4 7 5.9 9 7 10 9.5 12 9.5s3-2.5 5-3.6c4-1.9 7.5 1.8 4.5 7.9C19.5 16.1 12 21 12 21z" fill="#fff"/></svg>
+      </div>
+      <div class="brand">
+        <h1>For You</h1>
+        <p>Happy Boyfriend's Day Reet💕</p>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#songs">Songs</a>
+      <a href="#photos">Photos</a>
+      <a href="#memories">Memories</a>
+      <a href="#note">Note</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-card">
+    <h2>Happy Boyfriend's Day Baby 💖</h2>
+    <p class="subtitle">“To love someone means to see them as God intended them.”
+― Fyodor Dostoyevsky</p>
+    <p class="small">This day is yours, and so is every other day. My days are pretty much all about you, just so you know.</p>
+    <a class="cta" href="#songs">Play Our Songs</a>
+  </div>
+
+  
+</section>
+
+<!-- SONGS -->
+<section id="songs">
+  <h3>Our Songs</h3>
+  <p class="small">These are some of the hundreds of songs which remind me of your pretty face every time I hear them <3</p>
+
+  <div class="songs-grid" id="songsGrid">
+
+    <!-- Song template starts -->
+    <!--
+      For each .song element:
+      - data-preview attribute: put a direct preview/local mp3 URL if you have it (e.g. "audio/previews/good-looking.mp3")
+      - The iframe below is the Spotify embed (visual). Users can press play inside it but the page can't reliably control inside-iframe playback due to cross-origin rules.
+    -->
+
+    <div class="song" data-preview="">
+      <h4>Good Looking — Suki Waterhouse</h4>
+      <p class="small-muted">"You adored me before; Oh, my good looking boy"</p>
+
+      <div class="song-controls">
+     
+        <a class="btn btn-stop" href="https://open.spotify.com/track/0j3mqDTK4Z6lvrLzFCUUz6" target="_blank" rel="noopener">Open in Spotify</a>
+      </div>
+
+      <!-- Spotify embed (visual). Source ID: 0j3mqDTK4Z6lvrLzFCUUz6. See references. -->
+      <div class="embed-wrap">
+        <iframe class="spotify-iframe" src="https://open.spotify.com/embed/track/0j3mqDTK4Z6lvrLzFCUUz6" width="100%" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe>
+      </div>
+    </div>
+
+    <div class="song" data-preview="">
+      <h4>Sparks Fly — Taylor Swift</h4>
+      <p class="small-muted">"'Cos I see sparks fly, whenever you smile'"</p>
+      <div class="song-controls">
+    
+        <a class="btn btn-stop" href="https://open.spotify.com/track/6d9IiDcFxtFVIvt9pCqyGH" target="_blank" rel="noopener">Open in Spotify</a>
+      </div>
+      <!-- embed ID used from Spotify search results -->
+      <div class="embed-wrap">
+        <iframe class="spotify-iframe" src="https://open.spotify.com/embed/track/6d9IiDcFxtFVIvt9pCqyGH" width="100%" height="80" frameborder="0" allow="encrypted-media"></iframe>
+      </div>
+    </div>
+
+    <div class="song" data-preview="">
+      <h4>Gorgeous — Taylor Swift</h4>
+      <p class="small-muted">"You're so gorgeous, Can't say anything to your face" </p>
+      <div class="song-controls">
+        
+        <a class="btn btn-stop" href="https://open.spotify.com/track/1ZY1PqizIl78geGM4xWlEA" target="_blank" rel="noopener">Open in Spotify</a>
+      </div>
+      <div class="embed-wrap">
+        <iframe class="spotify-iframe" src="https://open.spotify.com/embed/track/1ZY1PqizIl78geGM4xWlEA" width="100%" height="80" frameborder="0" allow="encrypted-media"></iframe>
+      </div>
+    </div>
+
+    <div class="song" data-preview="">
+      <h4>This Town — Niall Horan</h4>
+      <p class="small-muted">"Over and over the only truth, everything comes back to you"</p>
+      <div class="song-controls">
+       
+        <a class="btn btn-stop" href="https://open.spotify.com/track/0qvzXomUDJVaUboy2wMfiS" target="_blank" rel="noopener">Open in Spotify</a>
+      </div>
+      <div class="embed-wrap">
+        <iframe class="spotify-iframe" src="https://open.spotify.com/embed/track/0qvzXomUDJVaUboy2wMfiS" width="100%" height="80" frameborder="0" allow="encrypted-media"></iframe>
+      </div>
+    </div>
+
+    <div class="song" data-preview="">
+      <h4>Lover — Taylor Swift (feat. Shawn Mendes)</h4>
+      <p class="small-muted">"Can we always be this close? Forever and ever..."</p>
+      <div class="song-controls">
+
+        <a class="btn btn-stop" href="https://open.spotify.com/track/3i9UVldZOE0aD0JnyfAZZ0" target="_blank" rel="noopener">Open in Spotify</a>
+      </div>
+      <div class="embed-wrap">
+        <iframe class="spotify-iframe" src="https://open.spotify.com/embed/track/3i9UVldZOE0aD0JnyfAZZ0" width="100%" height="80" frameborder="0" allow="encrypted-media"></iframe>
+      </div>
+    </div>
+
+    <div class="song" data-preview="">
+      <h4>There Is a Light That Never Goes Out — The Smiths (Remastered)</h4>
+      <p class="small-muted">"To die by your side is such a heavenly way to die!"</p>
+      <div class="song-controls">
+      
+        <a class="btn btn-stop" href="https://open.spotify.com/track/0WQiDwKJclirSYG9v5tayI" target="_blank" rel="noopener">Open in Spotify</a>
+      </div>
+      <div class="embed-wrap">
+        <iframe class="spotify-iframe" src="https://open.spotify.com/embed/track/0WQiDwKJclirSYG9v5tayI" width="100%" height="80" frameborder="0" allow="encrypted-media"></iframe>
+      </div>
+    </div>
+
+    <div class="song" data-preview="">
+    <h4>Yellow — Coldplay</h4>
+    <p class="small-muted">"And you know, you know I love you so-"</p>
+    <div class="song-controls">
+     
+        <a class="btn btn-stop" href="https://open.spotify.com/track/3AJwUDP919kvQ9QcozQPxg" target="_blank" rel="noopener">Open in Spotify</a>
+    </div>
+    <div class="embed-wrap">
+        <iframe class="spotify-iframe" src="https://open.spotify.com/embed/track/3AJwUDP919kvQ9QcozQPxg" width="100%" height="80" frameborder="0" allow="encrypted-media"></iframe>
+    </div>
+</div>
+
+
+    <div class="song" data-preview="">
+      <h4>we fell in love in october — girl in red</h4>
+      <p class="small-muted">"We fell in love in october"</p>
+      <div class="song-controls">
+        
+        <a class="btn btn-stop" href="https://open.spotify.com/track/6IPwKM3fUUzlElbvKw2sKl" target="_blank" rel="noopener">Open in Spotify</a>
+      </div>
+      <div class="embed-wrap">
+        <iframe class="spotify-iframe" src="https://open.spotify.com/embed/track/6IPwKM3fUUzlElbvKw2sKl" width="100%" height="80" frameborder="0" allow="encrypted-media"></iframe>
+      </div>
+    </div>
+    <!-- Song template ends -->
+
+  </div>
+</section>
+
+<!-- PHOTOS / Carousel -->
+<section id="photos">
+  <h3>Moments — Photos</h3>
+  <p class="small"> Very few (of the many many) pictures I love of you and us! </p>
+
+  <div class="carousel" id="photoCarousel">
+    <div class="slides" id="slides">
+      <div class="slide"><img src="C:\Users\chinm\OneDrive\Pictures\Documents\Zoom\Screenshots\Screenshot 2024-11-23 123401.png" alt="placeholder 1"></div>
+      <div class="slide"><img src="C:\Users\chinm\OneDrive\Pictures\Documents\Zoom\Screenshots\Screenshot 2025-08-02 224551.png" alt="placeholder 2"></div>
+      <div class="slide"><img src="C:\Users\chinm\OneDrive\Pictures\Documents\Zoom\Screenshots\Screenshot 2025-01-16 172837.png" alt="placeholder 3"></div>
+      <div class="slide"><img src="C:\Users\chinm\OneDrive\Pictures\Documents\Zoom\Screenshots\Screenshot 2025-10-04 023844.png" alt="placeholder 3"></div>
+    </div>
+
+    <div class="carousel-controls" id="carouselDots">
+      <div class="dot active" data-index="0"></div>
+      <div class="dot" data-index="1"></div>
+      <div class="dot" data-index="2"></div>
+      <div class="dot" data-index="3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMORIES -->
+<section id="memories">
+  <h3>Little Memories (and all about you!) </h3>
+  <p class="small">Of the many I have with you :) (and many i look forward to make) </p>
+
+  <div class="memories">
+    <div class="memory">
+      <time>Nov 4, 2024</time>
+      <p>Our first little 'impromptu' date...first time I could gather the guts to kiss your cheeks.</p>
+    </div>
+    <div class="memory">
+      <time>Nov 25, 2024</time>
+      <p>That first kiss, flawless and so embarrassing for me hehe.</p>
+    </div>
+    <div class="memory">
+      <time>Mar 21, 2024</time>
+      <p>Our first movie, and we held hands the entireee timee!</p>
+    </div>
+    <div class="memory">
+      <time>In classes</time>
+      <p>The little days when I can't stop looking at how adorable you look while you smile. </p>
+    </div>
+    <div class="memory">
+      <time>Library periods</time>
+      <p>You never listened to me when I was teaching you how to write answers in English exam, admit it. </p>
+    </div>
+    <div class="memory">
+      <time>The small gifts</time>
+      <p>Those first love letters smelling like the scent I gave you, written by the pen I gifted you.
+         The bracelets, the necklace I lost (and another one you gave later), the rose, the jhumkas, everything. But the greatest gift you've ever given me will always be trusting your heart in my hands 🫶🏻 </p>
+    </div>
+    <div class="memory">
+      <time>Breaks</time>
+      <p>Leaning on your shoulder will always be my favourite pastime. </p>
+    </div>
+    <div class="memory">
+      <time>The hugs</time>
+      <p>I love the sound of your heartbeat. </p>
+    </div>
+    <div class="memory">
+      <time>Your scent</time>
+      <p>Every little trace of your scent reminds me of home. You feel warm. </p>
+    </div>
+    <div class="memory">
+      <time>Your eyes</time>
+      <p>I love your little almond baby eyes with long lashes. </p>
+    </div>
+    <div class="memory">
+      <time>You</time>
+      <p>I never wished for any superpowers as a kid, but now that I know how it feels...if I could have a superpower...I would like to have the power of "freezing time" when you hold me. </p>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING NOTE -->
+<section id="note">
+  <div class="note">
+    <h3>To my love</h3>
+    <p class="small-muted">Thank you for being my person despite knowing that I am tough — for making the songs meaningful to me, the soft jokes, the warm hugs, and the kisses which taste like I've won every inch of this universe rightfully. You are infact my world, pretty much nothing beyond you matters anymore. Here's to the best best boyfriend out there. I love you so much Reet. *virtual kisses through two screens* </p>
+    <p style="margin-top:12px; color:var(--maroon); font-weight:700">Always yours — wifey ❤</p>
+  </div>
+</section>
+
+<script>
+/* -------------------------
+   NOTES (how to enable previews)
+   -------------------------
+   1) If you want the Play Preview buttons to work, add direct MP3/preview URLs:
+      - Find a 30s preview or upload an MP3 to your project and provide the URL.
+      - Add that URL into the containing .song element's data-preview attribute.
+        Example:
+        <div class="song" data-preview="audio/previews/good-looking.mp3"> ... </div>
+
+   2) The page already supports playing one preview at a time. The Play/Pause buttons
+      control hidden <audio> elements created on demand.
+
+   3) The Spotify iframe is kept for a pretty visual player. The page cannot reliably
+      press play/pause inside the iframe because of cross-origin rules, but the
+      "Stop All Embeds" button below will stop them by temporarily clearing their src.
+*/
+
+document.addEventListener('DOMContentLoaded', function(){
+  // Smooth scrolling for header links
+  document.querySelectorAll('header nav a').forEach(a=>{
+    a.addEventListener('click', e=>{
+      e.preventDefault();
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  // Carousel logic
+  const slidesWrap = document.getElementById('slides');
+  const dots = document.querySelectorAll('.dot');
+  let idx = 0;
+  function goTo(i){
+    idx = (i + dots.length) % dots.length;
+    slidesWrap.style.transform = 'translateX(' + (-idx*100) + '%)';
+    dots.forEach(d=>d.classList.toggle('active', d.dataset.index==idx));
+  }
+  dots.forEach(d=> d.addEventListener('click', ()=> goTo(Number(d.dataset.index))));
+  // auto-advance
+  setInterval(()=> goTo((idx+1) % dots.length), 6000);
+
+  /* Song preview control */
+  const songElems = document.querySelectorAll('.song');
+  let currentAudio = null;
+  songElems.forEach(song=>{
+    const playBtn = song.querySelector('.play-btn');
+    const pauseBtn = song.querySelector('.pause-btn');
+    const previewUrl = song.getAttribute('data-preview') || '';
+
+    // create audio if preview present
+    let audio = null;
+    if(previewUrl){
+      audio = new Audio(previewUrl);
+      audio.preload = 'none';
+      audio.addEventListener('ended', ()=> {
+        if(currentAudio === audio) currentAudio = null;
+      });
+    }
+
+    playBtn.addEventListener('click', ()=>{
+      // stop other audio
+      if(currentAudio && currentAudio !== audio){
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+      if(!audio){
+        alert('Preview not set. To enable preview, add a preview/local MP3 URL to this song element\'s data-preview attribute in the HTML (see code comments).');
+        return;
+      }
+      audio.play();
+      currentAudio = audio;
+    });
+
+    pauseBtn.addEventListener('click', ()=>{
+      if(audio && !audio.paused){
+        audio.pause();
+      }
+    });
+  });
+
+  /* Stop All Embeds button: best-effort method to stop playing Spotify iframes.
+     Approach: for each iframe store its original src (data-original-src).
+     To stop playback we temporarily clear src (which stops the iframe audio),
+     then restore the src so embed is visible again.
+  */
+  const stopBtn = document.getElementById('stop-embeds');
+  const iframes = document.querySelectorAll('.spotify-iframe');
+  // store original src
+  iframes.forEach(fr => fr.dataset.originalSrc = fr.src);
+
+  stopBtn.addEventListener('click', ()=>{
+    // first, pause any HTML5 audio previews too
+    if(currentAudio){ currentAudio.pause(); currentAudio.currentTime = 0; currentAudio = null; }
+
+    // Stop iframe audio by clearing src then restoring after short timeout
+    iframes.forEach((fr, i) => {
+      const orig = fr.dataset.originalSrc || fr.src;
+      // set blank to stop playback
+      fr.src = '';
+      // restore after a short timeout so embed remains visible again
+      setTimeout(()=> fr.src = orig, 300);
+    });
+  });
+
+  // Accessibility: keyboard support for dots
+  document.querySelectorAll('.dot').forEach(d=>{
+    d.tabIndex = 0;
+    d.addEventListener('keyup', (e)=> {
+      if(e.key === 'Enter' || e.key === ' ') goTo(Number(d.dataset.index));
+    });
+  });
+
+  // Small: auto-resize iframe heights on mobile to fit UI
+  function adjustIframes(){
+    const h = window.innerWidth < 480 ? 66 : 80;
+    iframes.forEach(fr => fr.height = h);
+  }
+  window.addEventListener('resize', adjustIframes);
+  adjustIframes();
+});
+</script>
